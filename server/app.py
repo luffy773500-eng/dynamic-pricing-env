@@ -208,6 +208,14 @@ async def scores(seed: int = 42) -> Dict[str, Any]:
     return task_scores
 
 
-if __name__ == "__main__":
+import gradio as gr
+from app import demo
+
+app = gr.mount_gradio_app(app, demo, path="/")
+
+def main():
     import uvicorn
     uvicorn.run(app, host="0.0.0.0", port=7860)
+
+if __name__ == "__main__":
+    main()

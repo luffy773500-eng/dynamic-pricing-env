@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "dynamic-pricing-env"
+version = "1.0.0"
+description = "Dynamic Pricing RL Environment"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [
+    { name = "Dynamic Pricing Team" }
+]
+dependencies = [
+    "pydantic",
+    "fastapi",
+    "uvicorn",
+    "pyyaml",
+    "pytest",
+    "httpx",
+    "gradio",
+    "openai>=1.0.0",
+    "openenv-core>=0.2.0"
+]
+
+[project.scripts]
+server = "server.app:main"
