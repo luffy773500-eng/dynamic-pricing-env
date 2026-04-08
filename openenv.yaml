@@ -95,16 +95,19 @@ tasks:
     difficulty: "easy"
     description: "Single product, stable demand, no competitor. Find optimal price."
     expected_score_range: [0.8, 1.0]
+    grader: "tasks.task_easy:EasyTaskGrader"
   - id: "medium"
     name: "Surge Pricing Challenge"
     difficulty: "medium"
     description: "Time-varying demand, reactive competitor, weekend effects."
     expected_score_range: [0.5, 0.8]
+    grader: "tasks.task_medium:MediumTaskGrader"
   - id: "hard"
     name: "Festive Season Multi-Product"
     difficulty: "hard"
     description: "3 products, 3 competitors, flash sales, budget constraints."
     expected_score_range: [0.3, 0.6]
+    grader: "tasks.task_hard:HardTaskGrader"
 
 author: "Dynamic Pricing Team"
 license: "MIT"
