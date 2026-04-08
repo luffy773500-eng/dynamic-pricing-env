@@ -1,5 +1,13 @@
-# 🏷️ Dynamic Pricing RL Environment
+---
+title: Uber Dynamic Pricing RL
+emoji: 🚖
+colorFrom: blue
+colorTo: green
+sdk: docker
+pinned: false
+---
 
+# 🏷️ Dynamic Pricing RL Environment
 [![OpenEnv](https://img.shields.io/badge/OpenEnv-Compliant-brightgreen)](https://openenv.dev)
 [![Python 3.11](https://img.shields.io/badge/Python-3.11-blue.svg)](https://python.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
