@@ -1,0 +1,132 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.1.1, pluggy-1.6.0 -- C:\Users\soura\AppData\Local\Microsoft\WindowsApps\PythonSoftwareFoundation.Python.3.11_qbz5n2kfra8p0\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\soura\projects\Dynamic
+plugins: anyio-4.12.0
+collecting ... collected 45 items
+
+tests/test_env.py::TestEnvironmentReset::test_reset_returns_observation PASSED [  2%]
+tests/test_env.py::TestEnvironmentReset::test_reset_observation_has_all_fields PASSED [  4%]
+tests/test_env.py::TestEnvironmentReset::test_reset_produces_clean_state PASSED [  6%]
+tests/test_env.py::TestEnvironmentReset::test_reset_multi_product PASSED [  8%]
+tests/test_env.py::TestEnvironmentReset::test_reset_is_reproducible PASSED [ 11%]
+tests/test_env.py::TestEnvironmentStep::test_step_returns_tuple PASSED   [ 13%]
+tests/test_env.py::TestEnvironmentStep::test_step_reward_is_not_sparse PASSED [ 15%]
+tests/test_env.py::TestEnvironmentStep::test_step_handles_invalid_price PASSED [ 17%]
+tests/test_env.py::TestEnvironmentStep::test_step_handles_zero_price PASSED [ 20%]
+tests/test_env.py::TestEnvironmentStep::test_step_handles_missing_fields PASSED [ 22%]
+tests/test_env.py::TestEnvironmentStep::test_step_after_done_returns_done PASSED [ 24%]
+tests/test_env.py::TestDoneCondition::test_done_at_max_steps PASSED      [ 26%]
+tests/test_env.py::TestDoneCondition::test_done_flag_consistency PASSED  [ 28%]
+tests/test_env.py::TestRewardBounds::test_reward_is_finite PASSED        [ 31%]
+tests/test_env.py::TestRewardBounds::test_high_price_gets_penalty PASSED [ 33%]
+tests/test_env.py::TestRewardBounds::test_below_cost_gets_penalty PASSED [ 35%]
+tests/test_env.py::TestStateMethod::test_state_returns_dict PASSED       [ 37%]
+tests/test_env.py::TestStateMethod::test_state_has_required_fields PASSED [ 40%]
+tests/test_env.py::TestStateMethod::test_state_tracks_history PASSED     [ 42%]
+tests/test_env.py::TestDemandSimulator::test_demand_non_negative PASSED  [ 44%]
+tests/test_env.py::TestDemandSimulator::test_rush_hour_demand_higher PASSED [ 46%]
+tests/test_env.py::TestDemandSimulator::test_festive_season_higher PASSED [ 48%]
+tests/test_env.py::TestDemandSimulator::test_cart_abandonment_bounds PASSED [ 51%]
+tests/test_env.py::TestCompetitor::test_competitor_resets PASSED         [ 53%]
+tests/test_env.py::TestCompetitor::test_competitor_reacts_to_lower_price PASSED [ 55%]
+tests/test_env.py::TestCompetitor::test_competitor_price_bounded PASSED  [ 57%]
+tests/test_env.py::TestMultiProduct::test_multi_product_step PASSED      [ 60%]
+tests/test_env.py::TestMultiProduct::test_multi_product_flash_sale PASSED [ 62%]
+tests/test_env.py::TestReproducibility::test_same_seed_same_results PASSED [ 64%]
+tests/test_env.py::TestReproducibility::test_different_seeds_different_results FAILED [ 66%]
+tests/test_graders.py::TestEasyGrader::test_grade_returns_float PASSED   [ 68%]
+tests/test_graders.py::TestEasyGrader::test_grade_between_0_and_1 PASSED [ 71%]
+tests/test_graders.py::TestEasyGrader::test_zero_revenue_gives_zero_score FAILED [ 73%]
+tests/test_graders.py::TestEasyGrader::test_good_agent_beats_random FAILED [ 75%]
+tests/test_graders.py::TestEasyGrader::test_optimal_revenue_positive PASSED [ 77%]
+tests/test_graders.py::TestMediumGrader::test_grade_returns_float PASSED [ 80%]
+tests/test_graders.py::TestMediumGrader::test_grade_between_0_and_1 PASSED [ 82%]
+tests/test_graders.py::TestMediumGrader::test_surge_pricing_beats_fixed PASSED [ 84%]
+tests/test_graders.py::TestMediumGrader::test_grade_without_episode_info PASSED [ 86%]
+tests/test_graders.py::TestHardGrader::test_grade_returns_float PASSED   [ 88%]
+tests/test_graders.py::TestHardGrader::test_grade_between_0_and_1 PASSED [ 91%]
+tests/test_graders.py::TestHardGrader::test_flash_sale_compliance_affects_score PASSED [ 93%]
+tests/test_graders.py::TestHardGrader::test_detailed_breakdown PASSED    [ 95%]
+tests/test_graders.py::TestHardGrader::test_grade_from_results PASSED    [ 97%]
+tests/test_graders.py::TestHardGrader::test_baseline_agent_scores PASSED [100%]
+
+================================== FAILURES ===================================
+_________ TestReproducibility.test_different_seeds_different_results __________
+
+self = <tests.test_env.TestReproducibility object at 0x0000021AB74E4490>
+
+    def test_different_seeds_different_results(self):
+        """Different seeds should (likely) produce different results."""
+        config = MediumTaskConfig()
+    
+        def run_episode(seed):
+            env = DynamicPricingEnv(config, seed=seed)
+            env.reset()
+            for _ in range(24):
+                env.step({"new_price": 200.0, "offer_discount": False})
+            return env.total_revenue
+    
+        rev1 = run_episode(42)
+        rev2 = run_episode(99)
+        # With different seeds and demand noise, revenue should differ
+        # (there's a tiny chance they're equal, but practically zero)
+>       assert rev1 != rev2, "Different seeds should produce different results"
+E       AssertionError: Different seeds should produce different results
+E       assert 632000.0 != 632000.0
+
+tests\test_env.py:430: AssertionError
+______________ TestEasyGrader.test_zero_revenue_gives_zero_score ______________
+
+self = <tests.test_graders.TestEasyGrader object at 0x0000021AB751A590>
+
+    def test_zero_revenue_gives_zero_score(self):
+        """Zero revenue should give score 0."""
+        config = EasyTaskConfig()
+        env = DynamicPricingEnv(config, seed=SEED)
+        env.reset()
+        # Set extremely high price \u2192 no sales \u2192 near-zero revenue
+        for _ in range(24):
+            env.step({"new_price": 50000.0, "offer_discount": False})
+    
+        grader = EasyTaskGrader(seed=SEED)
+        score = grader.grade(env)
+>       assert score < 0.3, f"Very high price should give low score, got {score}"
+E       AssertionError: Very high price should give low score, got 1.0
+E       assert 1.0 < 0.3
+
+tests\test_graders.py:63: AssertionError
+_________________ TestEasyGrader.test_good_agent_beats_random _________________
+
+self = <tests.test_graders.TestEasyGrader object at 0x0000021AB74E3350>
+
+    def test_good_agent_beats_random(self):
+        """Rule-based agent should beat random pricing."""
+        config = EasyTaskConfig()
+        agent = RuleBasedAgent()
+    
+        # Good agent
+        good_results = run_single_task(agent, config, seed=SEED)
+        grader = EasyTaskGrader(seed=SEED)
+        good_score = grader.grade(good_results["env"])
+    
+        # Random agent
+        env = DynamicPricingEnv(config, seed=SEED)
+        env.reset()
+        rng = random.Random(SEED)
+        for _ in range(24):
+            env.step({"new_price": rng.uniform(50, 500), "offer_discount": rng.random() > 0.5})
+        random_score = grader.grade(env)
+    
+>       assert good_score > random_score, (
+            f"Good agent ({good_score}) should beat random ({random_score})"
+        )
+E       AssertionError: Good agent (0.668) should beat random (0.7076)
+E       assert 0.668 > 0.7076
+
+tests\test_graders.py:83: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_env.py::TestReproducibility::test_different_seeds_different_results
+FAILED tests/test_graders.py::TestEasyGrader::test_zero_revenue_gives_zero_score
+FAILED tests/test_graders.py::TestEasyGrader::test_good_agent_beats_random - ...
+======================== 3 failed, 42 passed in 0.38s =========================

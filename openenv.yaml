@@ -1,0 +1,110 @@
+env_name: "DynamicPricingEnv"
+version: "1.0.0"
+description: >
+  A production-ready OpenEnv-compliant RL environment that simulates real-world
+  dynamic pricing systems (like Uber surge pricing or Amazon e-commerce pricing).
+  An AI agent learns to set optimal prices in real-time by observing market
+  conditions, competitor pricing, and consumer demand — maximizing revenue
+  while avoiding penalties for bad pricing decisions.
+
+observation_space:
+  type: "dict"
+  fields:
+    current_price:
+      type: "float"
+      range: [0.01, 10000.0]
+      description: "Agent's currently set price"
+    base_cost:
+      type: "float"
+      range: [0.01, 10000.0]
+      description: "Cost to acquire/produce the item"
+    demand_level:
+      type: "float"
+      range: [0.0, 1.0]
+      description: "Normalized demand level"
+    hour_of_day:
+      type: "int"
+      range: [0, 23]
+      description: "Current hour of the simulated day"
+    day_of_week:
+      type: "int"
+      range: [0, 6]
+      description: "Day of the week (0=Monday, 6=Sunday)"
+    is_holiday:
+      type: "bool"
+      description: "Whether the current day is a holiday"
+    season:
+      type: "str"
+      values: ["festive", "normal", "off-season"]
+      description: "Current season affecting demand"
+    competitor_price:
+      type: "float"
+      range: [0.0, 10000.0]
+      description: "Competitor's current price"
+    our_market_share:
+      type: "float"
+      range: [0.0, 1.0]
+      description: "Our current market share"
+    current_stock:
+      type: "int"
+      range: [0, 10000]
+      description: "Units available in inventory"
+    units_sold_last_hour:
+      type: "int"
+      range: [0, 10000]
+      description: "Units sold in previous hour"
+    revenue_so_far:
+      type: "float"
+      range: [0.0, 1000000.0]
+      description: "Accumulated episode revenue"
+    cart_abandonment_rate:
+      type: "float"
+      range: [0.0, 1.0]
+      description: "Fraction of carts abandoned"
+    avg_customer_rating:
+      type: "float"
+      range: [1.0, 5.0]
+      description: "Average customer satisfaction rating"
+
+action_space:
+  type: "dict"
+  fields:
+    new_price:
+      type: "float"
+      range: [0.01, 10000.0]
+      description: "New price to set for the product"
+    offer_discount:
+      type: "bool"
+      description: "Whether to offer a discount coupon"
+
+reward_range: [-10000.0, 50000.0]
+
+max_episode_steps: 24
+
+tags:
+  - "dynamic-pricing"
+  - "e-commerce"
+  - "real-world"
+  - "multi-agent"
+  - "surge-pricing"
+  - "reinforcement-learning"
+
+tasks:
+  - id: "easy"
+    name: "Stable Market Pricing"
+    difficulty: "easy"
+    description: "Single product, stable demand, no competitor. Find optimal price."
+    expected_score_range: [0.8, 1.0]
+  - id: "medium"
+    name: "Surge Pricing Challenge"
+    difficulty: "medium"
+    description: "Time-varying demand, reactive competitor, weekend effects."
+    expected_score_range: [0.5, 0.8]
+  - id: "hard"
+    name: "Festive Season Multi-Product"
+    difficulty: "hard"
+    description: "3 products, 3 competitors, flash sales, budget constraints."
+    expected_score_range: [0.3, 0.6]
+
+author: "Dynamic Pricing Team"
+license: "MIT"

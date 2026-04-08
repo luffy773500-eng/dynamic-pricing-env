@@ -1,0 +1,38 @@
+{
+  "task_easy": 0.9279,
+  "task_medium": 0.7179,
+  "task_hard": 0.6242,
+  "average": 0.7567,
+  "timestamp": "2026-04-08T07:13:13.662682+00:00",
+  "details": {
+    "easy": {
+      "revenue": 399200.0,
+      "optimal_revenue": 430200.0,
+      "units_sold": 3005
+    },
+    "medium": {
+      "revenue": 669760.65,
+      "optimal_revenue": 1249924.2,
+      "units_sold": 3160
+    },
+    "hard": {
+      "revenue": 2196645.0,
+      "optimal_revenue": 8842603.0,
+      "units_sold": 11060,
+      "avg_rating": 5.0,
+      "breakdown": {
+        "revenue_score": 0.2484,
+        "revenue_weight": 0.5,
+        "rating_score": 1.0,
+        "rating_weight": 0.3,
+        "flash_sale_score": 1.0,
+        "flash_sale_weight": 0.2,
+        "total_score": 0.6242,
+        "total_revenue": 2196645.0,
+        "optimal_revenue": 8842603.0,
+        "avg_customer_rating": 5.0,
+        "discount_spend": 300.0
+      }
+    }
+  }
+}
