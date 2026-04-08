@@ -7,9 +7,14 @@ from openai import OpenAI
 from env.pricing_env import DynamicPricingEnv
 from tasks.task_hard import HardTaskConfig, HardTaskGrader
 
-API_KEY = os.getenv("HF_TOKEN") or os.getenv("OPENAI_API_KEY") or "dummy-key"
-API_BASE_URL = os.getenv("API_BASE_URL") or "https://router.huggingface.co/v1"
-MODEL_NAME = os.getenv("MODEL_NAME") or "Qwen/Qwen2.5-72B-Instruct"
+API_BASE_URL = os.getenv("API_BASE_URL", "https://router.huggingface.co/v1")
+MODEL_NAME = os.getenv("MODEL_NAME", "Qwen/Qwen2.5-72B-Instruct")
+HF_TOKEN = os.getenv("HF_TOKEN")
+API_KEY = HF_TOKEN or os.getenv("OPENAI_API_KEY") or "dummy-key"
+
+# Optional
+LOCAL_IMAGE_NAME = os.getenv("LOCAL_IMAGE_NAME")
+
 TASK_NAME = os.getenv("DYNAMIC_PRICING_TASK", "hard")
 BENCHMARK = os.getenv("DYNAMIC_PRICING_BENCHMARK", "dynamic-pricing")
 
